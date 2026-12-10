@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نحن معك — تطبيق الإعلانات المجاني للمجتمع السوداني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.95); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      background: linear-gradient(180deg, #ecfdf5 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.3;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .hero-card h3 { font-size: 1.1rem; margin-bottom: 0.85rem; color: var(--primary-dark); }
+    .stat-list { list-style: none; display: grid; gap: 0.75rem; }
+    .stat-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: var(--bg);
+      font-size: 0.95rem;
+    }
+    .stat-list strong { color: var(--primary-dark); }
+    section { padding: 3rem 0; }
+    .section-head { margin-bottom: 1.5rem; }
+    .section-head h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .section-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--primary-dark); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .download-box {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: 22px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .download-box p { color: rgba(255, 255, 255, 0.92); max-width: 620px; margin-top: 0.4rem; }
+    .status-note { margin-top: 0.85rem; font-size: 0.9rem; color: #fef3c7; display: none; }
+    .tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .tab-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .countries-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+    }
+    .count-label { margin-bottom: 0.9rem; font-weight: 800; color: var(--primary-dark); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .policy-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+    }
+    .policy-item + .policy-item {
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px dashed var(--border);
+    }
+    .policy-item h3 { font-size: 1.08rem; color: var(--primary-dark); margin-bottom: 0.35rem; }
+    .policy-item p { color: var(--muted); font-size: 0.95rem; }
+    .contact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .contact-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0.5rem 0 1rem;
+      direction: ltr;
+      text-align: right;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 1.75rem 0;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .contact-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">ن</span>
+        <span>نحن معك</span>
+      </a>
+      <nav>
+        <a href="#features">المميزات</a>
+        <a href="#download">تحميل التطبيق</a>
+        <a href="#regions">الدول والمناطق</a>
+        <a href="#privacy">سياسة الخصوصية</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">منصة إعلانات مجتمعية للمجتمع السوداني</span>
+          <h1>تطبيق «نحن معك» يجمع أبناء السودان في الداخل والمهجر</h1>
+          <p>
+            نشر وبحث مباشر للإعلانات والخدمات والفرص والمستلزمات اليومية للمجتمع السوداني
+            عبر الدول العربية والأفريقية والأوروبية بواجهة عربية سهلة وسريعة.
+          </p>
+          <div class="actions">
+            <a href="#download" class="btn btn-primary">تحميل التطبيق</a>
+            <a href="https://wa.me/20111120010" target="_blank" rel="noopener" class="btn btn-accent">واتساب: 0111120010</a>
+            <a href="mailto:aymanmer99@gmail.com" class="btn btn-outline">البريد الإلكتروني</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>النطاق الجغرافي للمنصة</h3>
+          <ul class="stat-list">
+            <li><span>الدول العربية</span><strong>22 دولة</strong></li>
+            <li><span>الدول الأفريقية</span><strong>54 دولة</strong></li>
+            <li><span>الدول الأوروبية</span><strong>44 دولة</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>مميزات تطبيق «نحن معك»</h2>
+          <p>أدوات عملية مصممة لخدمة العائلات، أصحاب الأعمال، والوافدين والمقيمين السودانيين.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>إعلانات مجتمعية متنوعة</h3>
+            <p>نشر واستعراض الإعلانات والخدمات والاحتياجات اليومية بواجهة عربية واضحة وسريعة.</p>
+          </div>
+          <div class="card">
+            <h3>تغطية إقليمية واسعة</h3>
+            <p>تغطية شاملة للدول العربية والأفريقية والأوروبية لتسهيل التواصل بين أفراد الجالية والمجتمع.</p>
+          </div>
+          <div class="card">
+            <h3>تواصل مباشر</h3>
+            <p>إمكانية الوصول السريع للدعم والاستفسارات عبر واتساب والبريد الإلكتروني الرسمي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="download-box">
+          <div>
+            <h2>تحميل تطبيق نحن معك</h2>
+            <p>
+              احصل على أحدث نسخة من التطبيق أو اطلب رابط التحميل المباشر عبر واتساب أو البريد الإلكتروني
+              في حال رغبتك في النسخة التجريبية أو التحديثات الجديدة.
+            </p>
+            <div id="downloadStatus" class="status-note"></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-accent" id="requestDownloadBtn">طلب رابط التحميل</button>
+            <a href="https://wa.me/20111120010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%AD%D9%86%20%D9%85%D8%B9%D9%83" target="_blank" rel="noopener" class="btn btn-outline">واتساب التحميل (0111120010)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="regions">
+      <div class="container">
+        <div class="section-head">
+          <h2>الدول والمناطق المشمولة</h2>
+          <p>استعرض القوائم الكاملة للدول العربية (22) والأفريقية (54) والأوروبية (44).</p>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-region="arab">الدول العربية (22)</button>
+          <button type="button" class="tab-btn" data-region="africa">الدول الأفريقية (54)</button>
+          <button type="button" class="tab-btn" data-region="europe">الدول الأوروبية (44)</button>
+        </div>
+        <div class="countries-box">
+          <div id="countLabel" class="count-label"></div>
+          <div id="countriesTags" class="tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <h2>سياسة الخصوصية</h2>
+          <p>التزامنا بحماية خصوصية مستخدمي تطبيق «نحن معك» وبياناتهم.</p>
+        </div>
+        <div class="policy-box">
+          <div class="policy-item">
+            <h3>1. جمع واستخدام المعلومات</h3>
+            <p>
+              يحترم تطبيق «نحن معك» خصوصية مستخدميه. يتم استخدام البيانات التي يختار المستخدم مشاركتها
+              (مثل بيانات الإعلان أو وسائل التواصل) فقط لتقديم خدمات الإعلانات المجتمعية وتحسين تجربة الاستخدام.
+            </p>
+          </div>
+          <div class="policy-item">
+            <h3>2. التواصل والدعم</h3>
+            <p>
+              عند التواصل مع فريق التطبيق عبر البريد الإلكتروني أو واتساب، تُستخدم رسائلك للرد على استفساراتك
+              وتقديم الدعم الفني أو إرسال روابط التحميل المطلوبة.
+            </p>
+          </div>
+          <div class="policy-item">
+            <h3>3. حماية البيانات وحقوق المستخدم</h3>
+            <p>
+              نعمل على حماية المعلومات من الوصول غير المصرح به، ويمكنك طلب تحديث أو حذف بياناتك بالتواصل معنا
+              عبر البريد الإلكتروني: aymanmer99@gmail.com أو واتساب: 0111120010.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>التواصل معنا</h2>
+          <p>تواصل مباشرة مع فريق تطبيق «نحن معك» لأي استفسار أو دعم أو طلب تحميل.</p>
+        </div>
+        <div class="contact-cards">
+          <div class="card">
+            <h3>واتساب</h3>
+            <div class="contact-value">0111120010</div>
+            <a href="https://wa.me/20111120010" target="_blank" rel="noopener" class="btn btn-primary">مراسلة عبر واتساب</a>
+          </div>
+          <div class="card">
+            <h3>البريد الإلكتروني</h3>
+            <div class="contact-value">aymanmer99@gmail.com</div>
+            <a href="mailto:aymanmer99@gmail.com" class="btn btn-outline">إرسال بريد إلكتروني</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© نحن معك — تطبيق الإعلانات المجاني للمجتمع السوداني</span>
+      <span>aymanmer99@gmail.com | واتساب: 0111120010</span>
+    </div>
+  </footer>
+
+  <script>
+    const REGIONS = {
+      arab: {
+        title: "الدول العربية (22 دولة)",
+        list: [
+          "السودان", "مصر", "السعودية", "الإمارات", "قطر", "الكويت",
+          "البحرين", "عُمان", "الأردن", "لبنان", "سوريا", "العراق",
+          "فلسطين", "اليمن", "ليبيا", "تونس", "الجزائر", "المغرب",
+          "موريتانيا", "الصومال", "جيبوتي", "جزر القمر"
+        ]
+      },
+      africa: {
+        title: "الدول الأفريقية (54 دولة)",
+        list: [
+          "الجزائر", "أنغولا", "بنين", "بوتسوانا", "بوركينا فاسو", "بوروندي",
+          "الرأس الأخضر", "الكاميرون", "جمهورية أفريقيا الوسطى", "تشاد", "جزر القمر", "الكونغو",
+          "جمهورية الكونغو الديمقراطية", "ساحل العاج", "جيبوتي", "مصر", "غينيا الاستوائية", "إريتريا",
+          "إسواتيني", "إثيوبيا", "الغابون", "غامبيا", "غانا", "غينيا",
+          "غينيا بيساو", "كينيا", "ليسوتو", "ليبيريا", "ليبيا", "مدغشقر",
+          "مالاوي", "مالي", "موريتانيا", "موريشيوس", "المغرب", "موزمبيق",
+          "ناميبيا", "النيجر", "نيجيريا", "رواندا", "ساو تومي وبرينسيب", "السنغال",
+          "سيشل", "سيراليون", "الصومال", "جنوب أفريقيا", "جنوب السودان", "السودان",
+          "تنزانيا", "توغو", "تونس", "أوغندا", "زامبيا", "زيمبابوي"
+        ]
+      },
+      europe: {
+        title: "الدول الأوروبية (44 دولة)",
+        list: [
+          "ألبانيا", "أندورا", "أرمينيا", "النمسا", "أذربيجان", "بيلاروسيا",
+          "بلجيكا", "البوسنة والهرسك", "بلغاريا", "كرواتيا", "قبرص", "التشيك",
+          "الدنمارك", "إستونيا", "فنلندا", "فرنسا", "جورجيا", "ألمانيا",
+          "اليونان", "المجر", "أيسلندا", "أيرلندا", "إيطاليا", "كازاخستان",
+          "لاتفيا", "ليختنشتاين", "ليتوانيا", "لوكسمبورغ", "مالطا", "مولدوفا",
+          "موناكو", "الجبل الأسود", "هولندا", "مقدونيا الشمالية", "النرويج", "بولندا",
+          "البرتغال", "رومانيا", "روسيا", "سان مارينو", "صربيا", "سلوفاكيا",
+          "سلوفينيا", "إسبانيا", "السويد", "سويسرا", "تركيا", "أوكرانيا",
+          "المملكة المتحدة", "الفاتيكان"
+        ]
+      }
+    };
+
+    const countLabel = document.getElementById("countLabel");
+    const countriesTags = document.getElementById("countriesTags");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function showRegion(key) {
+      const data = REGIONS[key];
+      countLabel.textContent = data.title;
+      countriesTags.innerHTML = data.list.map(c => `<span class="tag">${c}</span>`).join("");
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        showRegion(btn.dataset.region);
+      });
+    });
+
+    showRegion("arab");
+
+    const requestDownloadBtn = document.getElementById("requestDownloadBtn");
+    const downloadStatus = document.getElementById("downloadStatus");
+    if (requestDownloadBtn && downloadStatus) {
+      requestDownloadBtn.addEventListener("click", () => {
+        downloadStatus.style.display = "block";
+        downloadStatus.textContent = "لطلب رابط التحميل المباشر، تواصل عبر واتساب: 0111120010 أو البريد الإلكتروني: aymanmer99@gmail.com";
+      });
+    }
+  </script>
+</body>
+</html>
